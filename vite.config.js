@@ -3,6 +3,9 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
+    // `public/` is the hosting document root.  Keep the source assets in
+    // `static/` so a build never consumes a previous build as its input.
+    publicDir: "static",
     plugins: [
         react(),
         tailwindcss(),
@@ -16,6 +19,8 @@ export default defineConfig({
         allowedHosts: true,
     },
     build: {
+        outDir: "public",
+        emptyOutDir: true,
         rollupOptions: {
             output: {
                 manualChunks(id) {

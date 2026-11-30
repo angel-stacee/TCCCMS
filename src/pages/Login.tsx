@@ -13,7 +13,7 @@ import {
     RefreshCw,
     X,
 } from "lucide-react";
-import api from "../services/api";
+import api, { getApiBaseUrl } from "../services/api";
 import tccLogo from "../assets/tcc-logo.png";
 
 export default function Login(): React.JSX.Element {
@@ -25,10 +25,44 @@ export default function Login(): React.JSX.Element {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [googleLoading, setGoogleLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [rememberMe, setRememberMe] = useState(() =>
         Boolean(localStorage.getItem("tcc-saved-email"))
     );
+
+    useEffect(() => {
+        const fragment = new URLSearchParams(window.location.hash.slice(1));
+        const exchangeCode = fragment.get("google_auth");
+        const googleError = fragment.get("google_error");
+
+        if (!exchangeCode && !googleError) return;
+
+        // Remove the one-time code/error from the address bar before doing any request.
+        window.history.replaceState(null, "", window.location.pathname);
+
+        if (googleError) {
+            setError(googleError);
+            return;
+        }
+
+        const finishGoogleLogin = async () => {
+            setError("");
+            setGoogleLoading(true);
+            try {
+                const response = await api.post("/auth/google/exchange", { code: exchangeCode });
+                localStorage.setItem("token", response.data.token);
+                localStorage.setItem("user", JSON.stringify(response.data.user));
+                navigate("/dashboard", { replace: true });
+            } catch (err: any) {
+                setError(err.response?.data?.message || "Google sign-in expired. Please try again.");
+            } finally {
+                setGoogleLoading(false);
+            }
+        };
+
+        void finishGoogleLogin();
+    }, [navigate]);
 
     /* ─── Rate Limiting / Lockout State (5 Attempts Max) ────────────────── */
     const [lockoutSeconds, setLockoutSeconds] = useState<number>(() => {
@@ -248,6 +282,13 @@ export default function Login(): React.JSX.Element {
         }
     };
 
+    const handleGoogleLogin = () => {
+        if (loading || googleLoading) return;
+        setError("");
+        setGoogleLoading(true);
+        window.location.assign(`${getApiBaseUrl()}/auth/google/redirect`);
+    };
+
     return (
         <main className="relative flex min-h-screen w-full items-center justify-center bg-[#160408] px-4 py-12 font-[system-ui,_-apple-system,_sans-serif] text-white">
             {/* Background texture & maroon gradient */}
@@ -451,6 +492,37 @@ export default function Login(): React.JSX.Element {
                             <>
                                 <span>Sign In</span>
                                 <ArrowRight size={16} />
+                            </>
+                        )}
+                    </button>
+
+                    <div className="flex items-center gap-3 py-1" aria-hidden="true">
+                        <div className="h-px flex-1 bg-white/20" />
+                        <span className="px-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/45">or</span>
+                        <div className="h-px flex-1 bg-white/20" />
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={handleGoogleLogin}
+                        disabled={loading || googleLoading}
+                        aria-label="Continue with Google"
+                        className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-white/40 bg-[#f8f8f8] text-sm font-bold text-[#303030] shadow-[0_2px_8px_rgba(0,0,0,0.18)] transition-all hover:bg-white hover:shadow-[0_3px_10px_rgba(0,0,0,0.24)] focus:outline-none focus:ring-2 focus:ring-[#4285F4] focus:ring-offset-2 focus:ring-offset-[#24060d] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                        {googleLoading ? (
+                            <>
+                                <span className="h-4 w-4 animate-spin rounded-full border-2 border-stone-300 border-t-[#4285F4]" />
+                                <span>Connecting to Google...</span>
+                            </>
+                        ) : (
+                            <>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" focusable="false">
+                                    <path fill="#4285F4" d="M21.35 12.27c0-.79-.07-1.55-.21-2.27H12v4.3h5.22a4.46 4.46 0 0 1-1.94 2.93v2.79h3.59c2.1-1.93 3.31-4.78 3.31-7.75Z" />
+                                    <path fill="#34A853" d="M12 21.75c2.62 0 4.82-.87 6.43-2.36l-3.59-2.79c-1 .67-2.28 1.07-3.84 1.07-2.95 0-5.45-1.99-6.34-4.66H.95v2.88A9.71 9.71 0 0 0 12 21.75Z" />
+                                    <path fill="#FBBC05" d="M5.66 13.01A5.84 5.84 0 0 1 5.3 11c0-.7.13-1.38.36-2.01V6.11H1.95A9.72 9.72 0 0 0 1 11c0 1.76.47 3.42.95 4.89l3.71-2.88Z" />
+                                    <path fill="#EA4335" d="M12 4.33c1.7 0 3.22.59 4.42 1.74l3.31-3.31C16.81 1.05 14.62.25 12 .25A9.71 9.71 0 0 0 1.95 6.11l3.71 2.88C6.55 6.32 9.05 4.33 12 4.33Z" />
+                                </svg>
+                                <span>Continue with Google</span>
                             </>
                         )}
                     </button>

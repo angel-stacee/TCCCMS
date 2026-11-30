@@ -121,7 +121,7 @@ function MainLayout({ children }: MainLayoutProps): React.JSX.Element {
                 )}
 
                 {/* Page Content */}
-                <main className="flex-1 w-full max-w-full pb-28 sm:pb-32">
+                <main className="flex-1 w-full max-w-full pb-6">
                     <ErrorBoundary>
                         <Suspense fallback={<PageLoadingContent />}>
                             {children || <Outlet />}

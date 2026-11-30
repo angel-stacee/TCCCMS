@@ -105,6 +105,15 @@ function Medicine() {
 
     const [showForm, setShowForm] = useState(false);
     const [editingMedicine, setEditingMedicine] = useState(null);
+    const [editingBatch, setEditingBatch] = useState<{
+        id: number;
+        batch_number: string;
+        current_quantity: string;
+        expiration_date: string;
+        remarks: string;
+    } | null>(null);
+    const [savingBatch, setSavingBatch] = useState(false);
+    const [allMedicinesForChart, setAllMedicinesForChart] = useState<any[]>([]);
 
     const [form, setForm] = useState(EMPTY_FORM);
     const [saving, setSaving] = useState(false);
@@ -641,39 +650,46 @@ function Medicine() {
         "#7c3aed", // Other
     ];
 
+    useEffect(() => {
+        api.get("/medicines", { params: { per_page: 200 } })
+            .then((res) => {
+                const list = Array.isArray(res.data?.data)
+                    ? res.data.data
+                    : Array.isArray(res.data)
+                      ? res.data
+                      : [];
+                setAllMedicinesForChart(list);
+            })
+            .catch(() => {});
+    }, [medicines]);
+
     const medicineListChartData = useMemo(() => {
-        const items = Array.isArray(summary.top_medicines) && summary.top_medicines.length > 0
-            ? summary.top_medicines
-            : [...medicines].sort((a: any, b: any) => Number(b.stock || 0) - Number(a.stock || 0)).slice(0, 7);
+        const source = allMedicinesForChart.length > 0 ? allMedicinesForChart : medicines;
+        const items =
+            source.length > 0
+                ? [...source]
+                      .filter((m: any) => Number(m.stock || 0) > 0)
+                      .sort((a: any, b: any) => Number(b.stock || 0) - Number(a.stock || 0))
+                : Array.isArray(summary.top_medicines) && summary.top_medicines.length > 0
+                  ? summary.top_medicines
+                  : [];
 
         if (!items || items.length === 0) {
             return [{ name: "Medicines", value: Number(totalStock) || 1, fill: "#70091f" }];
         }
 
-        const topStockSum = items.reduce((acc: number, curr: any) => acc + Number(curr.stock || 0), 0);
-        const othersStock = Math.max(0, Number(totalStock || 0) - topStockSum);
-
-        const data: Array<{ name: string; value: number; unit?: string; category?: string; fill: string }> = items.map((m: any, i: number) => ({
-            name: m.medicine_name || m.name || `Medicine ${i + 1}`,
-            value: Number(m.stock || 0),
-            unit: m.unit || "units",
-            category: m.treatment_type || "Medication",
-            fill: medicineChartColors[i % medicineChartColors.length],
-        }));
-
-        if (othersStock > 0) {
-            const othersCount = Math.max(0, Number(totalMedicines || 0) - items.length);
-            data.push({
-                name: `Other Medicines (${othersCount})`,
-                value: othersStock,
-                unit: "units",
-                category: "Formulary",
-                fill: "#94a3b8",
-            });
-        }
+        const data: Array<{ name: string; value: number; unit?: string; category?: string; fill: string }> = items.map(
+            (m: any, i: number) => ({
+                name: m.medicine_name || m.name || `Medicine ${i + 1}`,
+                value: Number(m.stock || 0),
+                unit: m.unit || "units",
+                category: m.treatment_type || "Medication",
+                fill: medicineChartColors[i % medicineChartColors.length],
+            })
+        );
 
         return data;
-    }, [summary.top_medicines, totalStock, totalMedicines, medicines]);
+    }, [summary.top_medicines, totalStock, medicines, allMedicinesForChart]);
 
     const categoryChartData = useMemo(() => {
         if (Array.isArray(summary.category_breakdown) && summary.category_breakdown.length > 0) {
@@ -1109,15 +1125,19 @@ function Medicine() {
                             </ResponsiveContainer>
                         </div>
 
-                        {/* Interactive Pill Legend of Top Items */}
-                        <div className="my-1.5 flex flex-wrap justify-center gap-1.5 px-2">
-                            {activePieData.slice(0, 6).map((entry, idx) => (
+                        {/* Interactive Pill Legend of Items */}
+                        <div className="my-1.5 flex max-h-36 flex-wrap justify-center gap-1.5 overflow-y-auto px-2">
+                            {activePieData.map((entry: any, idx: number) => (
                                 <span
                                     key={idx}
+                                    title={`${entry.name}${entry.category ? ` — ${entry.category}` : ""} (${Number(entry.value).toLocaleString()})`}
                                     className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-stone-50 px-2 py-0.5 text-[10px] font-medium text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
                                 >
                                     <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: entry.fill }} />
-                                    <span className="truncate max-w-[100px]">{entry.name}</span>
+                                    <span className="truncate max-w-[120px]">{entry.name}</span>
+                                    {entry.category && (
+                                        <span className="text-[9px] text-stone-400">({entry.category})</span>
+                                    )}
                                     <span className="font-bold text-stone-900 dark:text-white">
                                         {Number(entry.value).toLocaleString()}
                                     </span>
@@ -1791,23 +1811,27 @@ function Medicine() {
                                                                     <span>rqst</span>
                                                                 </button>
 
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => openEditForm(medicine)}
-                                                                    className="flex h-7.5 w-7.5 items-center justify-center rounded-lg border border-amber-200 bg-amber-50 text-amber-700 shadow-xs transition hover:bg-amber-100 hover:text-amber-800 active:scale-95 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-400 cursor-pointer"
-                                                                    title="Edit medicine"
-                                                                >
-                                                                    <Pencil size={13} />
-                                                                </button>
+                                                                {activeBatches.length <= 1 && (
+                                                                    <>
+                                                                        <button
+                                                                            type="button"
+                                                                            onClick={() => openEditForm(medicine)}
+                                                                            className="flex h-7.5 w-7.5 items-center justify-center rounded-lg border border-amber-200 bg-amber-50 text-amber-700 shadow-xs transition hover:bg-amber-100 hover:text-amber-800 active:scale-95 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-400 cursor-pointer"
+                                                                            title="Edit medicine"
+                                                                        >
+                                                                            <Pencil size={13} />
+                                                                        </button>
 
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => deleteMedicine(medicine)}
-                                                                    className="flex h-7.5 w-7.5 items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-600 shadow-xs transition hover:bg-red-100 hover:text-red-700 active:scale-95 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-400 cursor-pointer"
-                                                                    title="Delete medicine"
-                                                                >
-                                                                    <Trash2 size={13} />
-                                                                </button>
+                                                                        <button
+                                                                            type="button"
+                                                                            onClick={() => deleteMedicine(medicine)}
+                                                                            className="flex h-7.5 w-7.5 items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-600 shadow-xs transition hover:bg-red-100 hover:text-red-700 active:scale-95 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-400 cursor-pointer"
+                                                                            title="Delete medicine"
+                                                                        >
+                                                                            <Trash2 size={13} />
+                                                                        </button>
+                                                                    </>
+                                                                )}
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1845,6 +1869,7 @@ function Medicine() {
                                                                                     <th className="pb-1.5 pt-1 px-2.5">Date Added</th>
                                                                                     <th className="pb-1.5 pt-1 px-2.5">Status</th>
                                                                                     <th className="pb-1.5 pt-1 px-2.5">Supplier / Remarks</th>
+                                                                                    <th className="pb-1.5 pt-1 px-2.5 text-right">Actions</th>
                                                                                 </tr>
                                                                             </thead>
                                                                             <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
@@ -1905,6 +1930,44 @@ function Medicine() {
                                                                                             <td className="py-2 px-2.5 text-[10px] text-stone-500 dark:text-stone-400">
                                                                                                 {batch.supplier ? `${batch.supplier} ` : ""}
                                                                                                 {batch.remarks ? `(${batch.remarks})` : (batch.supplier ? "" : "—")}
+                                                                                            </td>
+                                                                                            <td className="py-2 px-2.5 text-right">
+                                                                                                <div className="inline-flex items-center gap-1">
+                                                                                                    <button
+                                                                                                        type="button"
+                                                                                                        title="Edit batch"
+                                                                                                        onClick={() =>
+                                                                                                            setEditingBatch({
+                                                                                                                id: batch.id,
+                                                                                                                batch_number: batch.batch_number || `BATCH-${batch.id}`,
+                                                                                                                current_quantity: String(batch.current_quantity ?? 0),
+                                                                                                                expiration_date: batch.expiration_date
+                                                                                                                    ? String(batch.expiration_date).split("T")[0]
+                                                                                                                    : "",
+                                                                                                                remarks: batch.remarks || "",
+                                                                                                            })
+                                                                                                        }
+                                                                                                        className="rounded-lg p-1 text-amber-600 hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/40 cursor-pointer"
+                                                                                                    >
+                                                                                                        <Pencil size={13} />
+                                                                                                    </button>
+                                                                                                    <button
+                                                                                                        type="button"
+                                                                                                        title="Delete batch"
+                                                                                                        onClick={async () => {
+                                                                                                            if (!window.confirm(`Delete batch ${batch.batch_number || `BATCH-${batch.id}`}?`)) return;
+                                                                                                            try {
+                                                                                                                await api.delete(`/medicines/batches/${batch.id}`);
+                                                                                                                await loadMedicines(pagination.current_page, search);
+                                                                                                            } catch {
+                                                                                                                // ignore
+                                                                                                            }
+                                                                                                        }}
+                                                                                                        className="rounded-lg p-1 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 cursor-pointer"
+                                                                                                    >
+                                                                                                        <Trash2 size={13} />
+                                                                                                    </button>
+                                                                                                </div>
                                                                                             </td>
                                                                                         </tr>
                                                                                     );
@@ -2163,6 +2226,100 @@ function Medicine() {
                     }}
                     onConfirm={handleExecuteDelete}
                 />
+            )}
+            {/* Edit Batch Modal */}
+            {editingBatch && (
+                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+                    <form
+                        onSubmit={async (e) => {
+                            e.preventDefault();
+                            setSavingBatch(true);
+                            try {
+                                await api.put(`/medicines/batches/${editingBatch.id}`, {
+                                    current_quantity: Number(editingBatch.current_quantity),
+                                    expiration_date: editingBatch.expiration_date,
+                                    remarks: editingBatch.remarks,
+                                });
+                                setEditingBatch(null);
+                                await loadMedicines(pagination.current_page, search);
+                            } finally {
+                                setSavingBatch(false);
+                            }
+                        }}
+                        className="w-full max-w-md rounded-2xl border border-[#e8dfd4] bg-white p-6 shadow-xl dark:border-[#382f25] dark:bg-[#251f19]"
+                    >
+                        <h3 className="text-base font-bold text-stone-900 dark:text-[#f4ecdf]">
+                            Edit Batch ({editingBatch.batch_number})
+                        </h3>
+                        <div className="mt-4 space-y-3">
+                            <div>
+                                <label className="mb-1 block text-xs font-semibold text-stone-700 dark:text-stone-300">
+                                    Remaining Stock
+                                </label>
+                                <input
+                                    type="number"
+                                    min={0}
+                                    required
+                                    value={editingBatch.current_quantity}
+                                    onChange={(e) =>
+                                        setEditingBatch((prev) =>
+                                            prev ? { ...prev, current_quantity: e.target.value } : prev
+                                        )
+                                    }
+                                    className="w-full rounded-xl border border-[#e8dfd4] bg-white px-3.5 py-2 text-sm dark:border-[#382f25] dark:bg-[#1e1914] dark:text-[#f4ecdf]"
+                                />
+                            </div>
+                            <div>
+                                <label className="mb-1 block text-xs font-semibold text-stone-700 dark:text-stone-300">
+                                    Expiration Date
+                                </label>
+                                <input
+                                    type="date"
+                                    required
+                                    value={editingBatch.expiration_date}
+                                    onChange={(e) =>
+                                        setEditingBatch((prev) =>
+                                            prev ? { ...prev, expiration_date: e.target.value } : prev
+                                        )
+                                    }
+                                    className="w-full rounded-xl border border-[#e8dfd4] bg-white px-3.5 py-2 text-sm dark:border-[#382f25] dark:bg-[#1e1914] dark:text-[#f4ecdf]"
+                                />
+                            </div>
+                            <div>
+                                <label className="mb-1 block text-xs font-semibold text-stone-700 dark:text-stone-300">
+                                    Remarks
+                                </label>
+                                <input
+                                    type="text"
+                                    value={editingBatch.remarks}
+                                    onChange={(e) =>
+                                        setEditingBatch((prev) =>
+                                            prev ? { ...prev, remarks: e.target.value } : prev
+                                        )
+                                    }
+                                    className="w-full rounded-xl border border-[#e8dfd4] bg-white px-3.5 py-2 text-sm dark:border-[#382f25] dark:bg-[#1e1914] dark:text-[#f4ecdf]"
+                                />
+                            </div>
+                        </div>
+                        <div className="mt-5 flex justify-end gap-2">
+                            <button
+                                type="button"
+                                onClick={() => setEditingBatch(null)}
+                                disabled={savingBatch}
+                                className="rounded-xl border border-[#e8dfd4] px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-[#382f25] dark:text-stone-200 cursor-pointer"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="submit"
+                                disabled={savingBatch}
+                                className="rounded-xl bg-[#70091f] px-4 py-2 text-xs font-semibold text-white hover:bg-[#8b1505] disabled:opacity-60 cursor-pointer"
+                            >
+                                {savingBatch ? "Saving..." : "Save Changes"}
+                            </button>
+                        </div>
+                    </form>
+                </div>
             )}
         </div>
     );

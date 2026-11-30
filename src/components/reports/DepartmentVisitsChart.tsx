@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import { Building2, Trophy, BarChart3 } from "lucide-react";
 import type { DepartmentVisit } from "../../types/analytics";
+import { MAROON } from "../../utils/colors";
 
 interface DepartmentVisitsChartProps {
     data: DepartmentVisit[];
@@ -18,9 +19,9 @@ interface DepartmentVisitsChartProps {
     periodLabel?: string;
 }
 
-const PRIMARY_BURGUNDY = "#70091f";
-const SECONDARY_BURGUNDY = "#a82d42";
-const ACCENT_AMBER = "#d97706";
+const PRIMARY_BURGUNDY = MAROON.primary;
+const SECONDARY_BURGUNDY = MAROON.medium;
+const ACCENT_AMBER = MAROON.light;
 
 export const DepartmentVisitsChart: React.FC<DepartmentVisitsChartProps> = ({
     data,

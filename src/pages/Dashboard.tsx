@@ -54,6 +54,7 @@ import {
     type ClinicNotification,
 } from "../services/notifications";
 import { applyTheme, useTheme } from "../utils/theme";
+import { MAROON } from "../utils/colors";
 
 const FOCUS_RING =
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70091f]/40";
@@ -61,10 +62,10 @@ const FOCUS_RING =
 const ACTIVITIES_PER_PAGE = 5;
 
 const ACCENTS = {
-    cocoa: { icon: "#70091f", bg: "#fcebe7", line: "#70091f" },
-    sand: { icon: "#8b1505", bg: "#fcebe7", line: "#70091f" },
-    clay: { icon: "#8b1505", bg: "#fae1dc", line: "#8b1505" },
-    taupe: { icon: "#70091f", bg: "#fcebe7", line: "#70091f" },
+    cocoa: { icon: MAROON.primary, bg: MAROON.pale, line: MAROON.primary },
+    sand: { icon: MAROON.dark, bg: MAROON.veryLight, line: MAROON.dark },
+    clay: { icon: MAROON.medium, bg: MAROON.pale, line: MAROON.medium },
+    taupe: { icon: MAROON.deep, bg: MAROON.veryLight, line: MAROON.deep },
 };
 
 

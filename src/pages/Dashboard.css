@@ -15,7 +15,7 @@
 }
 
 .skeleton-shimmer {
-    background: linear-gradient(90deg, #eee7de 0%, #fbf1ee 50%, #eee7de 100%);
+    background: linear-gradient(90deg, var(--primary-pale) 0%, var(--primary-background) 50%, var(--primary-pale) 100%);
     background-size: 800px 100%;
     animation: shimmer 1.5s ease-in-out infinite;
 }
@@ -55,6 +55,32 @@ html.tcc-dark body {
 .tcc-theme-shell td,
 .tcc-theme-shell th {
     font-family: inherit;
+}
+
+/* Legacy utility accents used by dashboard states are normalized to the brand.
+   Labels and icons remain in place, so status meaning never relies on color alone. */
+.tcc-theme-shell [class*="emerald"],
+.tcc-theme-shell [class*="amber"],
+.tcc-theme-shell [class*="yellow"],
+.tcc-theme-shell [class*="orange"],
+.tcc-theme-shell [class*="blue"],
+.tcc-theme-shell [class*="sky"],
+.tcc-theme-shell [class*="purple"],
+.tcc-theme-shell [class*="violet"],
+.tcc-theme-shell [class*="indigo"],
+.tcc-theme-shell [class*="teal"],
+.tcc-theme-shell [class*="cyan"] {
+    --tw-text-opacity: 1;
+    color: var(--primary-dark) !important;
+    border-color: var(--primary-border, #e8cbd3) !important;
+    background-color: var(--primary-pale) !important;
+}
+
+.tcc-theme-shell [class*="red"],
+.tcc-theme-shell [class*="rose"],
+.tcc-theme-shell [class*="pink"],
+.tcc-theme-shell [class*="fuchsia"] {
+    border-color: #c45b76 !important;
 }
 
 html.tcc-dark .tcc-theme-shell {
@@ -278,5 +304,23 @@ html.tcc-dark .tcc-theme-shell [class~="text-[#8a6f50]"],
 html.tcc-dark .tcc-theme-shell [class~="text-[#a88b68]"],
 html.tcc-dark .tcc-theme-shell [class~="text-[#8f7154]"] {
     color: #e1ccb0 !important;
+}
+
+/* Central dashboard design tokens. Chart colors live in src/utils/colors.ts. */
+:root {
+    --primary: #800020;
+    --primary-dark: #590015;
+    --primary-deep: #690018;
+    --primary-medium: #a32645;
+    --primary-light: #c45b76;
+    --primary-soft: #d990a3;
+    --primary-pale: #f3dde3;
+    --primary-background: #faf0f2;
+    --primary-border: #e8cbd3;
+    --background: #ffffff;
+    --surface: #faf8f7;
+    --text-primary: #252025;
+    --text-secondary: #777078;
+    --border: #eae4e1;
 }
 

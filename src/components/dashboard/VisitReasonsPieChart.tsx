@@ -8,6 +8,7 @@ import {
     Tooltip,
 } from "recharts";
 import { getReasonColorHex } from "../../utils/reasonColors";
+import { MAROON, MAROON_CHART_COLORS } from "../../utils/colors";
 
 export type ReasonItem = {
     label: string;
@@ -24,16 +25,7 @@ interface VisitReasonsPieChartProps {
 
 // TCC Institutional Burgundy & Warm Tonal Palette
 // Replaces multi-color rainbow with a refined, cohesive, and non-clashing medical palette
-export const TCC_VISIT_REASON_COLORS = [
-    "#70091f", // 1. Deep Burgundy (TCC Primary)
-    "#981b2f", // 2. Rich Crimson Wine
-    "#b83a4e", // 3. Ruby Wine
-    "#cf6274", // 4. Soft Berry Rose
-    "#822634", // 5. Dark Maroon Wine
-    "#df8997", // 6. Warm Blush Tint
-    "#600d1b", // 7. Deep Velvet Burgundy
-    "#a34555", // 8. Muted Heather Burgundy
-];
+export const TCC_VISIT_REASON_COLORS = MAROON_CHART_COLORS;
 
 export function VisitReasonsPieChart({
     data = [],
@@ -110,7 +102,7 @@ export function VisitReasonsPieChart({
                                                 <div className="flex items-center gap-2">
                                                     <span
                                                         className="h-2.5 w-2.5 rounded-full"
-                                                        style={{ backgroundColor: String(entry.payload?.fill || "#3b82f6") }}
+                                                        style={{ backgroundColor: String(entry.payload?.fill || MAROON.primary) }}
                                                     />
                                                     <span className="text-xs font-medium text-stone-200">
                                                         {entry.name}:
@@ -131,7 +123,7 @@ export function VisitReasonsPieChart({
                                     cy="50%"
                                     innerRadius={46}
                                     outerRadius={78}
-                                    stroke="#ffffff"
+                    stroke={MAROON.veryLight}
                                     strokeWidth={2}
                                     isAnimationActive={true}
                                     animationDuration={600}
@@ -187,7 +179,7 @@ export function VisitReasonsPieChart({
             <div className="flex flex-col gap-1 border-t border-[#e8dfd4] pt-3 text-xs dark:border-[#382f25]">
                 <div className="flex items-center gap-1.5 font-medium text-stone-800 dark:text-stone-200">
                     <span>Active consultation trends</span>
-                    <TrendingUp className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <TrendingUp className="h-3.5 w-3.5 text-[#800020] dark:text-[#d990a3]" />
                 </div>
                 <div className="text-[11px] text-stone-500 dark:text-stone-400">
                     Showing distribution of recorded patient visits

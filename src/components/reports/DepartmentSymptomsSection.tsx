@@ -21,6 +21,7 @@ import type {
     DepartmentSymptomDetail,
     GroupedComparison,
 } from "../../types/analytics";
+import { MAROON_CHART_COLORS } from "../../utils/colors";
 
 interface DepartmentSymptomsSectionProps {
     departmentSymptoms: DepartmentSymptomDetail[];
@@ -29,13 +30,7 @@ interface DepartmentSymptomsSectionProps {
     loading?: boolean;
 }
 
-const SYMPTOM_BAR_COLORS = [
-    "#70091f", // Primary Burgundy
-    "#d97706", // Amber
-    "#0284c7", // Sky Blue
-    "#16a34a", // Emerald
-    "#9333ea", // Purple
-];
+const SYMPTOM_BAR_COLORS = MAROON_CHART_COLORS;
 
 export const DepartmentSymptomsSection: React.FC<DepartmentSymptomsSectionProps> = ({
     departmentSymptoms,

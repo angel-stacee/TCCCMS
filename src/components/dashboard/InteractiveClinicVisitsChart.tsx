@@ -1,13 +1,15 @@
 import { useState, useMemo } from "react";
 import {
     ResponsiveContainer,
-    LineChart,
+    ComposedChart,
     Line,
+    Area,
     XAxis,
     CartesianGrid,
     Tooltip,
 } from "recharts";
 import { CalendarDays } from "lucide-react";
+import { MAROON } from "../../utils/colors";
 
 export type TrendPoint = {
     date: string;
@@ -33,18 +35,18 @@ interface InteractiveClinicVisitsChartProps {
 const CHART_CONFIG = {
     students: {
         label: "Students",
-        color: "#0284c7", // Sky blue for students
-        colorDark: "#38bdf8",
+        color: MAROON.medium,
+        colorDark: MAROON.light,
     },
     employees: {
         label: "Faculty & Staff",
-        color: "#d97706", // Gold / amber for faculty & staff
-        colorDark: "#fbbf24",
+        color: MAROON.deep,
+        colorDark: MAROON.soft,
     },
     total: {
         label: "Total Visits",
-        color: "#70091f", // TCC Institutional Maroon for total visits
-        colorDark: "#e27888",
+        color: MAROON.primary,
+        colorDark: MAROON.light,
     },
 } as const;
 
@@ -209,7 +211,7 @@ export function InteractiveClinicVisitsChart({
                 ) : (
                     <div className="aspect-auto h-[250px] w-full">
                         <ResponsiveContainer width="100%" height="100%">
-                            <LineChart
+                            <ComposedChart
                                 data={chartData}
                                 margin={{
                                     left: 10,
@@ -218,6 +220,12 @@ export function InteractiveClinicVisitsChart({
                                     bottom: 0,
                                 }}
                             >
+                                <defs>
+                                    <linearGradient id="visitsMaroonFill" x1="0" x2="0" y1="0" y2="1">
+                                        <stop offset="0%" stopColor={activeConfig.color} stopOpacity={0.22} />
+                                        <stop offset="100%" stopColor={activeConfig.color} stopOpacity={0.02} />
+                                    </linearGradient>
+                                </defs>
                                 <CartesianGrid
                                     vertical={false}
                                     strokeDasharray="3 3"
@@ -288,7 +296,14 @@ export function InteractiveClinicVisitsChart({
                                     isAnimationActive={true}
                                     animationDuration={600}
                                 />
-                            </LineChart>
+                                <Area
+                                    dataKey={activeChart}
+                                    type="monotone"
+                                    stroke="none"
+                                    fill="url(#visitsMaroonFill)"
+                                    isAnimationActive={false}
+                                />
+                            </ComposedChart>
                         </ResponsiveContainer>
                     </div>
                 )}

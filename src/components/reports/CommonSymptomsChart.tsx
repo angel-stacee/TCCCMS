@@ -14,24 +14,14 @@ import {
 } from "recharts";
 import { HeartPulse, BarChart2, PieChart as PieIcon, ListOrdered } from "lucide-react";
 import type { CommonSymptom } from "../../types/analytics";
+import { MAROON_CHART_COLORS } from "../../utils/colors";
 
 interface CommonSymptomsChartProps {
     data: CommonSymptom[];
     loading?: boolean;
 }
 
-const PALETTE = [
-    "#70091f", // TCC Burgundy
-    "#a82d42", // Light Maroon
-    "#d97706", // Amber
-    "#0284c7", // Sky Blue
-    "#16a34a", // Emerald
-    "#9333ea", // Purple
-    "#ea580c", // Orange
-    "#0f766e", // Teal
-    "#4f46e5", // Indigo
-    "#64748b", // Slate
-];
+const PALETTE = MAROON_CHART_COLORS;
 
 export const CommonSymptomsChart: React.FC<CommonSymptomsChartProps> = ({
     data,

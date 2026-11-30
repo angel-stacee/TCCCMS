@@ -528,7 +528,8 @@ export default function Login(): React.JSX.Element {
                     </button>
                 </form>
 
-                {/* Test account */}
+                {/* Test account (development only) */}
+                {import.meta.env.DEV && (
                 <div className="mt-5 rounded-xl border border-[#d4a017]/45 bg-[#d4a017]/10 px-3.5 py-3 text-xs text-[#fcebe7]/85">
                     <div className="flex items-center justify-between gap-3">
                         <p className="font-bold text-[#f0c040]">Test account</p>
@@ -551,6 +552,7 @@ export default function Login(): React.JSX.Element {
                         Password: <span className="font-medium text-white">password123</span>
                     </p>
                 </div>
+                )}
 
                 {/* Footer note */}
                 <div className="mt-6 flex flex-col items-center gap-2 border-t border-[#70091f]/40 pt-4 text-center text-xs text-white/50">

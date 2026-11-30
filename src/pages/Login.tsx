@@ -456,6 +456,30 @@ export default function Login(): React.JSX.Element {
                     </button>
                 </form>
 
+                {/* Test account */}
+                <div className="mt-5 rounded-xl border border-[#d4a017]/45 bg-[#d4a017]/10 px-3.5 py-3 text-xs text-[#fcebe7]/85">
+                    <div className="flex items-center justify-between gap-3">
+                        <p className="font-bold text-[#f0c040]">Test account</p>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setEmail("test.clinic.edu@gmail.com");
+                                setPassword("password123");
+                                setError("");
+                            }}
+                            disabled={loading}
+                            className="rounded-lg border border-[#d4a017]/60 px-2.5 py-1 text-[11px] font-semibold text-[#f0c040] transition hover:bg-[#d4a017]/15 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                            Use test account
+                        </button>
+                    </div>
+                    <p className="mt-1.5 leading-relaxed text-white/70">
+                        Email: <span className="font-medium text-white">test.clinic.edu@gmail.com</span>
+                        <br />
+                        Password: <span className="font-medium text-white">password123</span>
+                    </p>
+                </div>
+
                 {/* Footer note */}
                 <div className="mt-6 flex flex-col items-center gap-2 border-t border-[#70091f]/40 pt-4 text-center text-xs text-white/50">
                     <p className="inline-flex items-center gap-1.5 text-white/60">

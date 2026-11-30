@@ -41,8 +41,8 @@ export const getApiOrigin = (): string => {
             }
         }
 
-        // Live Railway production backend
-        return "https://backend-clinic-production-f6503b5a.up.railway.app";
+        // Live production backend
+        return "https://api.tcc-clinic.cloud";
     }
 
     if (rawEnvUrl && !rawEnvUrl.includes("localhost") && !rawEnvUrl.includes("127.0.0.1")) {
@@ -71,8 +71,8 @@ export const getApiBaseUrl = (): string => {
             return rawEnvUrl.endsWith("/api") ? rawEnvUrl : `${rawEnvUrl}/api`;
         }
 
-        // Live Railway production backend API
-        return "https://backend-clinic-production-f6503b5a.up.railway.app/api";
+        // Live production backend API
+        return "https://api.tcc-clinic.cloud/api";
     }
 
     if (rawEnvUrl && !rawEnvUrl.includes("localhost") && !rawEnvUrl.includes("127.0.0.1")) {

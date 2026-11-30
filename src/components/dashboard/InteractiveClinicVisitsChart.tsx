@@ -154,7 +154,7 @@ export function InteractiveClinicVisitsChart({
             <div className="flex flex-col border-b border-[#e8dfd4] sm:flex-row sm:items-stretch dark:border-[#382f25]">
                 <div className="flex flex-1 flex-col justify-center gap-1.5 p-5 sm:p-6">
                     <div className="flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f4ecdf] text-[#8a6f50] dark:bg-[#342a22] dark:text-[#d4b996]">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#70091f]/10 text-[#70091f] dark:bg-[#70091f]/25 dark:text-[#f492a3]">
                             <CalendarDays size={18} />
                         </div>
                         <h2 className="text-base font-bold text-stone-900 dark:text-[#f4ecdf]">

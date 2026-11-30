@@ -72,8 +72,8 @@ export const AnalyticsFilterBar: React.FC<AnalyticsFilterBarProps> = ({
                         <span>{loading ? "Updating..." : "Refresh"}</span>
                     </button>
 
-                    <div className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 border border-emerald-200/60">
-                        <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <div className="inline-flex items-center gap-1.5 rounded-xl bg-[#70091f]/10 px-3 py-1.5 text-xs font-semibold text-[#70091f] border border-[#70091f]/20">
+                        <span className="h-2 w-2 rounded-full bg-[#70091f] animate-pulse" />
                         <span>Live Database</span>
                     </div>
                 </div>

@@ -45,7 +45,7 @@ export const CommonSymptomsChart: React.FC<CommonSymptomsChartProps> = ({
             {/* Header with View & Limit Toggles */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-stone-100 pb-4">
                 <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500/10 text-rose-700">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#70091f]/10 text-[#70091f]">
                         <HeartPulse size={18} />
                     </div>
                     <div>

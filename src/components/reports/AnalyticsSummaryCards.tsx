@@ -74,7 +74,7 @@ export const AnalyticsSummaryCards: React.FC<AnalyticsSummaryCardsProps> = ({
                             {loading ? "..." : top_department.short_name || top_department.department}
                         </h3>
                     </div>
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-700">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#70091f]/10 text-[#70091f]">
                         <Building2 size={22} />
                     </div>
                 </div>
@@ -84,7 +84,7 @@ export const AnalyticsSummaryCards: React.FC<AnalyticsSummaryCardsProps> = ({
                         {top_department.visits} {top_department.visits === 1 ? "visit" : "visits"}
                     </span>
                     {total_visits > 0 && top_department.visits > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 border border-amber-200/60">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#70091f]/10 px-2 py-0.5 text-[10px] font-bold text-[#70091f] border border-[#70091f]/20">
                             <TrendingUp size={11} />
                             {top_department.percentage}% of visits
                         </span>
@@ -106,7 +106,7 @@ export const AnalyticsSummaryCards: React.FC<AnalyticsSummaryCardsProps> = ({
                             {loading ? "..." : top_symptom.symptom}
                         </h3>
                     </div>
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-700">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#70091f]/10 text-[#70091f]">
                         <HeartPulse size={22} />
                     </div>
                 </div>
@@ -116,7 +116,7 @@ export const AnalyticsSummaryCards: React.FC<AnalyticsSummaryCardsProps> = ({
                         {top_symptom.count} {top_symptom.count === 1 ? "case" : "cases"}
                     </span>
                     {top_symptom.count > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700 border border-rose-200/60">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#70091f]/10 px-2 py-0.5 text-[10px] font-bold text-[#70091f] border border-[#70091f]/20">
                             #1 Symptom
                         </span>
                     )}
@@ -134,7 +134,7 @@ export const AnalyticsSummaryCards: React.FC<AnalyticsSummaryCardsProps> = ({
                             {loading ? "..." : total_departments}
                         </h3>
                     </div>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-700">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#70091f]/10 text-[#70091f]">
                         <Layers size={22} />
                     </div>
                 </div>

@@ -10,6 +10,7 @@ import { AnalyticsSummaryCards } from "../components/reports/AnalyticsSummaryCar
 import { DepartmentVisitsChart } from "../components/reports/DepartmentVisitsChart";
 import { CommonSymptomsChart } from "../components/reports/CommonSymptomsChart";
 import { DepartmentSymptomsSection } from "../components/reports/DepartmentSymptomsSection";
+import { MAROON } from "../utils/colors";
 import type { AnalyticsReport, AnalyticsFilterState } from "../types/analytics";
 
 import {
@@ -421,8 +422,8 @@ function Reports() {
                                 Loading report...
                             </span>
                         ) : (
-                            <span className="flex items-center gap-1.5 text-emerald-700 font-medium">
-                                <CheckCircle2 size={14} className="text-emerald-600" />
+                            <span className="flex items-center gap-1.5 text-[#70091f] font-medium">
+                                <CheckCircle2 size={14} className="text-[#70091f]" />
                                 Live Database Records
                             </span>
                         )}
@@ -888,15 +889,15 @@ type DailyVisitsChartProps = {
 const CHART_TABS = {
     students: {
         label: "Students",
-        color: "#0284c7",
+        color: MAROON.medium,
     },
     employees: {
         label: "Faculty & Staff",
-        color: "#0284c7",
+        color: MAROON.deep,
     },
     total: {
         label: "Total Visits",
-        color: "#0284c7",
+        color: MAROON.primary,
     },
 } as const;
 
@@ -1069,8 +1070,8 @@ function DailyVisitsChart({ data, visits, summary, month, year, period }: DailyV
                     >
                         <defs>
                             <linearGradient id="clinicVisitGradient" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="#0284c7" stopOpacity="0.18" />
-                                <stop offset="100%" stopColor="#0284c7" stopOpacity="0.0" />
+                                <stop offset="0%" stopColor={CHART_TABS[activeChart].color} stopOpacity="0.18" />
+                                <stop offset="100%" stopColor={CHART_TABS[activeChart].color} stopOpacity="0.0" />
                             </linearGradient>
                         </defs>
 
@@ -1112,7 +1113,7 @@ function DailyVisitsChart({ data, visits, summary, month, year, period }: DailyV
                             <path
                                 d={splinePath}
                                 fill="none"
-                                stroke="#0284c7"
+                                stroke={CHART_TABS[activeChart].color}
                                 strokeWidth="2.5"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
@@ -1124,8 +1125,8 @@ function DailyVisitsChart({ data, visits, summary, month, year, period }: DailyV
                             if (val <= 0) return null;
                             return (
                                 <g key={`point-${point.day}`} className="transition-transform duration-150">
-                                    <circle cx={x} cy={y} r="6" fill="#0284c7" fillOpacity="0.25" />
-                                    <circle cx={x} cy={y} r="4" fill="#0284c7" stroke="#ffffff" strokeWidth="2" />
+                                    <circle cx={x} cy={y} r="6" fill={CHART_TABS[activeChart].color} fillOpacity="0.25" />
+                                    <circle cx={x} cy={y} r="4" fill={CHART_TABS[activeChart].color} stroke="#ffffff" strokeWidth="2" />
                                     {/* Prominent count badge above the point */}
                                     <g transform={`translate(${x}, ${y - 12})`}>
                                         <rect
@@ -1134,7 +1135,7 @@ function DailyVisitsChart({ data, visits, summary, month, year, period }: DailyV
                                             width="18"
                                             height="13"
                                             rx="3.5"
-                                            fill="#0284c7"
+                                            fill={CHART_TABS[activeChart].color}
                                         />
                                         <text
                                             x="0"
@@ -1218,7 +1219,7 @@ function DailyVisitsChart({ data, visits, summary, month, year, period }: DailyV
                             <p className="font-semibold text-stone-800 dark:text-stone-200">
                                 {hoveredPoint.date} ({hoveredPoint.formattedDate})
                             </p>
-                            <p className="mt-0.5 font-bold text-sky-600 dark:text-sky-400">
+                            <p className="mt-0.5 font-bold text-[#70091f] dark:text-[#f492a3]">
                                 {CHART_TABS[activeChart].label}: {hoveredPoint.count.toLocaleString()} visits
                             </p>
                         </div>

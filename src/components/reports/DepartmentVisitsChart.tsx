@@ -49,8 +49,8 @@ export const DepartmentVisitsChart: React.FC<DepartmentVisitsChartProps> = ({
                 </div>
 
                 {highestDept && highestDept.visits > 0 && (
-                    <div className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 border border-amber-200/70">
-                        <Trophy size={14} className="text-amber-600" />
+                    <div className="inline-flex items-center gap-1.5 rounded-xl bg-[#70091f]/10 px-3 py-1.5 text-xs font-bold text-[#70091f] border border-[#70091f]/20">
+                        <Trophy size={14} className="text-[#70091f]" />
                         <span>Highest: {highestDept.short_name || highestDept.department} ({highestDept.visits} visits)</span>
                     </div>
                 )}
@@ -115,7 +115,7 @@ export const DepartmentVisitsChart: React.FC<DepartmentVisitsChartProps> = ({
                                                         </span>
                                                     </div>
                                                     {item.is_highest && (
-                                                        <p className="mt-1 text-[10px] font-semibold text-amber-700">
+                                                        <p className="mt-1 text-[10px] font-semibold text-[#70091f]">
                                                             ★ Department with Highest Volume
                                                         </p>
                                                     )}

@@ -3,8 +3,8 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-    // `public/` is the hosting document root.  Keep the source assets in
-    // `static/` so a build never consumes a previous build as its input.
+    // Keep source assets separate from the generated deployment directory so
+    // Vite never consumes a previous build as its input.
     publicDir: "static",
     plugins: [
         react(),
@@ -19,7 +19,8 @@ export default defineConfig({
         allowedHosts: true,
     },
     build: {
-        outDir: "public",
+        // Repohive is configured to publish `dist` for this repository.
+        outDir: "dist",
         emptyOutDir: true,
         rollupOptions: {
             output: {

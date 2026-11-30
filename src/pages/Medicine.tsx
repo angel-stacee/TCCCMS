@@ -630,24 +630,14 @@ function Medicine() {
         )`,
     };
 
+    // Keep the overview in one visual family: maroon shades only.
     const medicineChartColors = [
-        "#70091f", // Burgundy
-        "#059669", // Emerald
-        "#d97706", // Amber
-        "#0284c7", // Sky Blue
-        "#7c3aed", // Violet
-        "#db2777", // Rose
-        "#ea580c", // Burnt Orange
-        "#64748b", // Slate
+        "#70091f", "#88112b", "#9e1b3f", "#b52650",
+        "#c93d65", "#da5a7e", "#e8809a", "#f0a8ba",
     ];
 
     const categoryChartColors = [
-        "#70091f", // Medication (Burgundy)
-        "#059669", // First Aid (Emerald)
-        "#0284c7", // Wound Care (Sky Blue)
-        "#0d9488", // Cold Compress (Teal)
-        "#d97706", // Hot Compress (Amber)
-        "#7c3aed", // Other
+        "#70091f", "#8f1632", "#aa2748", "#c13d5d", "#d75b78", "#e9899e",
     ];
 
     useEffect(() => {
@@ -728,9 +718,9 @@ function Medicine() {
 
     const statusChartData = useMemo(() => {
         return [
-            { name: "In Stock", value: inStockCount, fill: "#059669" },
-            { name: "Low Stock", value: lowStockCount, fill: "#d97706" },
-            { name: "Out of Stock", value: outOfStockCount, fill: "#dc2626" },
+            { name: "In Stock", value: inStockCount, fill: "#70091f" },
+            { name: "Low Stock", value: lowStockCount, fill: "#a51f3d" },
+            { name: "Out of Stock", value: outOfStockCount, fill: "#d75b78" },
         ].filter((item) => item.value > 0);
     }, [inStockCount, lowStockCount, outOfStockCount]);
 
@@ -1019,7 +1009,7 @@ function Medicine() {
                         {/* Card Header matching theme */}
                         <div className="mb-2 flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f3ebdf] text-[#8a6f50] dark:bg-[#342a22] dark:text-[#d4b996]">
+                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#70091f]/10 text-[#70091f] dark:bg-[#70091f]/25 dark:text-[#f492a3]">
                                     <Pill size={16} />
                                 </div>
 
@@ -1157,7 +1147,7 @@ function Medicine() {
                                             ? "Inventory fully stocked (100%)"
                                             : `${lowStockCount} low stock · ${outOfStockCount} out of stock`)}
                                 </span>
-                                <TrendingUp className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                                <TrendingUp className="h-4 w-4 text-[#70091f] dark:text-[#f492a3]" />
                             </div>
                             <div className="text-[10px] text-stone-500 dark:text-stone-400">
                                 Showing {Number(totalStock).toLocaleString()} total units across {totalMedicines} medicines

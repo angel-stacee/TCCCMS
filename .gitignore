@@ -27,3 +27,7 @@ android/.gradle
 android/build
 android/app/build
 
+# Local environment files (never commit credentials)
+.env
+.env.*
+!.env.example

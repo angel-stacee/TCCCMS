@@ -286,7 +286,9 @@ export default function Login(): React.JSX.Element {
         if (loading || googleLoading) return;
         setError("");
         setGoogleLoading(true);
-        window.location.assign(`${getApiBaseUrl()}/auth/google/redirect`);
+        const redirectUrl = new URL(`${getApiBaseUrl()}/auth/google/redirect`);
+        redirectUrl.searchParams.set("frontend_url", window.location.origin);
+        window.location.assign(redirectUrl.toString());
     };
 
     return (

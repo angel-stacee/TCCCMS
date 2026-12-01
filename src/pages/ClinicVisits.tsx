@@ -2176,19 +2176,19 @@ function ClinicVisits() {
                                     )}
                                     <div>
                                         <span className="block text-[11px] font-medium text-[#887d70] dark:text-[#a99d8f]">Sex</span>
-                                        <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportTarget.patient.sex)}</span>
+                                        <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportData?.patient?.sex || medicalReportData?.student?.sex || medicalReportTarget.patient.sex)}</span>
                                     </div>
                                     <div>
                                         <span className="block text-[11px] font-medium text-[#887d70] dark:text-[#a99d8f]">Birth Date</span>
-                                        <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatDate(medicalReportTarget.patient.birth_date)}</span>
+                                        <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatDate(medicalReportData?.patient?.birth_date || medicalReportData?.student?.birth_date || medicalReportTarget.patient.birth_date)}</span>
                                     </div>
                                     <div>
                                         <span className="block text-[11px] font-medium text-[#887d70] dark:text-[#a99d8f]">Contact Number</span>
-                                        <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportTarget.patient.contact_number)}</span>
+                                        <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportData?.patient?.contact_number || medicalReportData?.student?.contact_number || medicalReportTarget.patient.contact_number)}</span>
                                     </div>
                                     <div className={medicalReportTarget.type === "student" ? "col-span-3" : "col-span-4 sm:col-span-2"}>
                                         <span className="block text-[11px] font-medium text-[#887d70] dark:text-[#a99d8f]">Address</span>
-                                        <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportTarget.patient.address)}</span>
+                                        <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportData?.patient?.address || medicalReportData?.student?.address || medicalReportTarget.patient.address)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -2350,7 +2350,7 @@ function ClinicVisits() {
                                     <InfoItem label="Reason" value={<ReasonBadge reason={viewingVisit.reason} />} />
                                     <InfoItem label="Temperature" value={formatTemperature(viewingVisit.temperature)} />
                                     <InfoItem label="Blood Pressure" value={viewingVisit.blood_pressure ? `${viewingVisit.blood_pressure} mmHg` : "N/A"} />
-                                    <InfoItem label="Attending Nurse" value={getNurseName(viewingVisit)} />
+                                    <InfoItem label="Attending Nurse" value={getNurseName(viewingVisit.nurse)} />
                                 </div>
                                 {viewingVisit.symptoms && (
                                     <div className="mt-3">

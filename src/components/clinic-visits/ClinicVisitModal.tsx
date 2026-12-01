@@ -330,7 +330,7 @@ export function ClinicVisitModal({
                 formData.student_id || formData.faculty_id || formData.staff_id
             );
             const prefilledId = hasPrefilledPatient
-                ? patientSearch.match(/\(([^)]+)\)\s*$/)?.[1]
+                ? (patientSearch.match(/\(([^)]+)\)\s*$/)?.[1] || patientSearch.match(/^([^\s-]+)\s+-/)?.[1])
                 : undefined;
 
             if (prefilledId) {

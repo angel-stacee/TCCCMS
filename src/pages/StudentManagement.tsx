@@ -3640,19 +3640,19 @@ function StudentManagement() {
                                 )}
                                 <div>
                                     <span className="block text-[11px] font-medium text-[#887d70] dark:text-[#a99d8f]">Sex</span>
-                                    <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportStudent.sex)}</span>
+                                    <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportData?.student?.sex || medicalReportData?.patient?.sex || medicalReportStudent.sex)}</span>
                                 </div>
                                 <div>
                                     <span className="block text-[11px] font-medium text-[#887d70] dark:text-[#a99d8f]">Birth Date</span>
-                                    <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatDate(medicalReportStudent.birth_date)}</span>
+                                    <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatDate(medicalReportData?.student?.birth_date || medicalReportData?.patient?.birth_date || medicalReportStudent.birth_date)}</span>
                                 </div>
                                 <div>
                                     <span className="block text-[11px] font-medium text-[#887d70] dark:text-[#a99d8f]">Contact Number</span>
-                                    <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportStudent.contact_number)}</span>
+                                    <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportData?.student?.contact_number || medicalReportData?.patient?.contact_number || medicalReportStudent.contact_number)}</span>
                                 </div>
                                 <div className={medicalReportType === "student" ? "col-span-3" : "col-span-4 sm:col-span-2"}>
                                     <span className="block text-[11px] font-medium text-[#887d70] dark:text-[#a99d8f]">Address</span>
-                                    <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportStudent.address)}</span>
+                                    <span className="font-semibold text-[#3d3329] dark:text-[#f8f3eb]">{formatNA(medicalReportData?.student?.address || medicalReportData?.patient?.address || medicalReportStudent.address)}</span>
                                 </div>
                             </div>
                         </div>

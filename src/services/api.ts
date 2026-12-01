@@ -20,7 +20,7 @@ const configuredApiUrl = cleanUrl(import.meta.env.VITE_API_URL);
 const rawEnvUrl = configuredApiUrl && !/^[a-z][a-z\d+.-]*:\/\//i.test(configuredApiUrl)
     ? `https://${configuredApiUrl}`
     : configuredApiUrl;
-const PRODUCTION_API_ORIGIN = "https://api.tcc-clinic.cloud";
+const PRODUCTION_API_ORIGIN = "https://backend-clinic-production-f6503b5a.up.railway.app";
 
 export const getApiOrigin = (): string => {
     if (typeof window !== "undefined") {

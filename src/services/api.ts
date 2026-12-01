@@ -32,6 +32,13 @@ export const getApiOrigin = (): string => {
             return "http://127.0.0.1:8000";
         }
 
+        // The Railway deployment serves the frontend and Laravel API on one host.
+        // Prefer same-origin requests so an old Railway VITE_API_URL cannot send
+        // the deployed app to a retired backend service.
+        if (host === "tcccms-production.up.railway.app") {
+            return window.location.origin;
+        }
+
         // In production: only use rawEnvUrl if it does NOT point to localhost
         if (rawEnvUrl && !rawEnvUrl.includes("localhost") && !rawEnvUrl.includes("127.0.0.1")) {
             try {
@@ -64,6 +71,10 @@ export const getApiBaseUrl = (): string => {
                 return rawEnvUrl;
             }
             return "http://127.0.0.1:8000/api";
+        }
+
+        if (host === "tcccms-production.up.railway.app") {
+            return `${window.location.origin}/api`;
         }
 
         // In production: only use rawEnvUrl if it does NOT point to localhost

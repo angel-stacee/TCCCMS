@@ -35,7 +35,7 @@ export const getApiOrigin = (): string => {
         // The Railway host serves the frontend. Keep API requests on the
         // separately deployed Laravel API, even if Railway has a stale build URL.
         if (host === "tcccms-production.up.railway.app") {
-            return "https://api.tcc-clinic.cloud";
+            return "https://backend-clinic-production-f6503b5a.up.railway.app";
         }
 
         // In production: only use rawEnvUrl if it does NOT point to localhost
@@ -73,7 +73,7 @@ export const getApiBaseUrl = (): string => {
         }
 
         if (host === "tcccms-production.up.railway.app") {
-            return "https://api.tcc-clinic.cloud/api";
+            return "https://backend-clinic-production-f6503b5a.up.railway.app/api";
         }
 
         // In production: only use rawEnvUrl if it does NOT point to localhost

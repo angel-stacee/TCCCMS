@@ -18,7 +18,7 @@ import tccLogo from "../assets/tcc-logo.png";
 
 const GOOGLE_CLIENT_ID =
     import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim() ||
-    "531841172449-j4vblb6knpdr4sbvsoefsalfslijqtiq.apps.googleusercontent.com";
+    "283591378243-grtr313s6igsi4vimcnb6buiqq0906bp.apps.googleusercontent.com";
 
 export default function Login(): React.JSX.Element {
     const navigate = useNavigate();

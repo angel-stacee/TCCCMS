@@ -14,7 +14,13 @@ const cleanUrl = (url: unknown): string => {
     return clean.replace(/\/+$/, "");
 };
 
-const rawEnvUrl = cleanUrl(import.meta.env.VITE_API_URL);
+const configuredApiUrl = cleanUrl(import.meta.env.VITE_API_URL);
+// Railway variables are sometimes entered as a bare host. Normalize that to
+// HTTPS so URL parsing succeeds instead of silently falling back to the UI host.
+const rawEnvUrl = configuredApiUrl && !/^[a-z][a-z\d+.-]*:\/\//i.test(configuredApiUrl)
+    ? `https://${configuredApiUrl}`
+    : configuredApiUrl;
+const PRODUCTION_API_ORIGIN = "https://api.tcc-clinic.cloud";
 
 export const getApiOrigin = (): string => {
     if (typeof window !== "undefined") {
@@ -35,7 +41,7 @@ export const getApiOrigin = (): string => {
         // The Railway host serves the frontend. Keep API requests on the
         // separately deployed Laravel API, even if Railway has a stale build URL.
         if (host === "tcccms-production.up.railway.app") {
-            return "https://backend-clinic-production-f6503b5a.up.railway.app";
+            return PRODUCTION_API_ORIGIN;
         }
 
         // In production: only use rawEnvUrl if it does NOT point to localhost
@@ -48,7 +54,7 @@ export const getApiOrigin = (): string => {
         }
 
         // Live production backend
-        return "https://tcccms-production.up.railway.app";
+        return PRODUCTION_API_ORIGIN;
     }
 
     if (rawEnvUrl && !rawEnvUrl.includes("localhost") && !rawEnvUrl.includes("127.0.0.1")) {
@@ -73,7 +79,7 @@ export const getApiBaseUrl = (): string => {
         }
 
         if (host === "tcccms-production.up.railway.app") {
-            return "https://backend-clinic-production-f6503b5a.up.railway.app/api";
+            return `${PRODUCTION_API_ORIGIN}/api`;
         }
 
         // In production: only use rawEnvUrl if it does NOT point to localhost
@@ -82,7 +88,7 @@ export const getApiBaseUrl = (): string => {
         }
 
         // Live production backend API
-        return "https://tcccms-production.up.railway.app/api";
+        return `${PRODUCTION_API_ORIGIN}/api`;
     }
 
     if (rawEnvUrl && !rawEnvUrl.includes("localhost") && !rawEnvUrl.includes("127.0.0.1")) {

@@ -42,7 +42,7 @@ export const getApiOrigin = (): string => {
         }
 
         // Live production backend
-        return "https://api.tcc-clinic.cloud";
+        return "https://tcccms-production.up.railway.app";
     }
 
     if (rawEnvUrl && !rawEnvUrl.includes("localhost") && !rawEnvUrl.includes("127.0.0.1")) {
@@ -72,7 +72,7 @@ export const getApiBaseUrl = (): string => {
         }
 
         // Live production backend API
-        return "https://api.tcc-clinic.cloud/api";
+        return "https://tcccms-production.up.railway.app/api";
     }
 
     if (rawEnvUrl && !rawEnvUrl.includes("localhost") && !rawEnvUrl.includes("127.0.0.1")) {

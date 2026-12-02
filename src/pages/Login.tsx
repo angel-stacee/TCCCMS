@@ -78,7 +78,9 @@ export default function Login(): React.JSX.Element {
             const googleIdentity = (window as any).google?.accounts?.id;
             if (!active || !googleIdentity) return;
 
-            googleIdentity.initialize({
+            if (!(window as any).__tccGoogleInitialized) {
+                (window as any).__tccGoogleInitialized = true;
+                googleIdentity.initialize({
                 client_id: GOOGLE_CLIENT_ID,
                 callback: async (response: { credential?: string }) => {
                     if (!response.credential) {
@@ -105,6 +107,7 @@ export default function Login(): React.JSX.Element {
                     }
                 },
             });
+            }
 
             googleButtonRef.current?.replaceChildren();
             googleIdentity.renderButton(buttonContainer, {

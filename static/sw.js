@@ -1,5 +1,5 @@
 // Increment this when the application shell or precached static assets change.
-const CACHE_NAME = 'tcc-clinic-cache-v5';
+const CACHE_NAME = 'tcc-clinic-cache-v6';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

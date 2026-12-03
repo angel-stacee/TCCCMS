@@ -44,8 +44,11 @@ export const getApiOrigin = (): string => {
             return PRODUCTION_API_ORIGIN;
         }
 
+        // The custom domain's shared-host API returns 503; use the active
+        // Railway backend for the production clinic site regardless of any
+        // stale VITE_API_URL configured by the static host.
         if (host === "tcc-clinic.cloud" || host === "www.tcc-clinic.cloud") {
-            return "https://api.tcc-clinic.cloud";
+            return PRODUCTION_API_ORIGIN;
         }
 
         // In production: only use rawEnvUrl if it does NOT point to localhost

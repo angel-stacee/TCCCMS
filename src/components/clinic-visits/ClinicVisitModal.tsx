@@ -950,25 +950,6 @@ export function ClinicVisitModal({
                             />
                         </div>
 
-                        {/* Department (Right) */}
-                        <div className="flex flex-col gap-1">
-                            <label className="text-sm font-bold text-stone-900 dark:text-stone-100">
-                                Department (Patient)
-                            </label>
-
-                            <input
-                                type="text"
-                                name="department"
-                                value={formData.department || ""}
-                                onChange={handleChange}
-                                placeholder="e.g. College of Information Technology (BSIT)"
-                                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm font-semibold text-stone-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
-                            />
-                            <p className="text-[10px] text-stone-400">
-                                Auto-retrieved from patient record (editable)
-                            </p>
-                        </div>
-
                         {/* 4. Reason for Visit (Left) */}
                         <div className="flex flex-col gap-1">
                             <label className="text-sm font-bold text-stone-900 dark:text-stone-100">

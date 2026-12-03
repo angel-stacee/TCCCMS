@@ -11,6 +11,7 @@ import {
     Lock,
     Mail,
     RefreshCw,
+    Smartphone,
     X,
 } from "lucide-react";
 import api, { getApiOrigin } from "../services/api";
@@ -104,6 +105,7 @@ export default function Login(): React.JSX.Element {
     const [showForgotPassword, setShowForgotPassword] = useState(false);
     const [forgotStep, setForgotStep] = useState<"email" | "otp" | "new_password" | "success">("email");
     const [forgotEmail, setForgotEmail] = useState("");
+    const [forgotPhone, setForgotPhone] = useState("");
     const [forgotOtp, setForgotOtp] = useState("");
     const [forgotNewPassword, setForgotNewPassword] = useState("");
     const [forgotPasswordConfirm, setForgotPasswordConfirm] = useState("");
@@ -124,6 +126,7 @@ export default function Login(): React.JSX.Element {
     const closeForgotModal = () => {
         setShowForgotPassword(false);
         setForgotStep("email");
+        setForgotPhone("");
         setForgotOtp("");
         setForgotNewPassword("");
         setForgotPasswordConfirm("");
@@ -134,6 +137,7 @@ export default function Login(): React.JSX.Element {
     const handleSendOtp = async (e?: React.FormEvent) => {
         if (e) e.preventDefault();
         const cleanEmail = forgotEmail.trim().replace(/,/g, ".").toLowerCase();
+        const cleanPhone = forgotPhone.trim().replace(/[\s\-()]+/g, "");
         if (!cleanEmail) {
             setForgotError("Please enter your registered clinic email.");
             return;
@@ -142,18 +146,28 @@ export default function Login(): React.JSX.Element {
             setForgotError("Please enter a valid email address.");
             return;
         }
+        if (cleanPhone && !/^(09\d{9}|\+?639\d{9})$/.test(cleanPhone)) {
+            setForgotError("Please enter a valid 11-digit mobile number starting with 09 (e.g. 09171234567).");
+            return;
+        }
 
         setForgotError("");
         setForgotLoading(true);
 
         try {
-            const response = await api.post("/forgot-password/send-otp", {
-                email: cleanEmail,
-            });
+            const payload: { email: string; phone?: string } = { email: cleanEmail };
+            if (cleanPhone) {
+                payload.phone = cleanPhone;
+            }
+            const response = await api.post("/forgot-password/send-otp", payload);
             const msg =
                 response.data?.message ||
                 `A 6-digit OTP verification code has been sent to ${cleanEmail}.`;
-            setForgotSuccessMessage(msg);
+            setForgotSuccessMessage(
+                response.data?.development_otp
+                    ? `Local development OTP: ${response.data.development_otp}`
+                    : msg
+            );
             setForgotOtp("");
             setForgotStep("otp");
             setResendCooldown(10);
@@ -625,7 +639,7 @@ export default function Login(): React.JSX.Element {
                         {forgotStep === "email" && (
                             <form onSubmit={handleSendOtp} className="space-y-4">
                                 <p className="text-sm leading-relaxed text-white/70">
-                                    Enter your registered clinic email address. A 6-digit verification code will be sent to your email.
+                                    Enter your registered clinic email and optional cellphone number. A 6-digit verification code will be sent to your email and via SMS.
                                 </p>
 
                                 <div>
@@ -656,8 +670,36 @@ export default function Login(): React.JSX.Element {
                                     </div>
                                 </div>
 
+                                <div>
+                                    <label
+                                        htmlFor="forgot-phone"
+                                        className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-white/80"
+                                    >
+                                        Cellphone Number <span className="font-normal normal-case text-white/50">(Optional — for SMS OTP)</span>
+                                    </label>
+                                    <div className="relative">
+                                        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#fcebe7]/60">
+                                            <Smartphone className="h-4 w-4" />
+                                        </div>
+                                        <input
+                                            id="forgot-phone"
+                                            type="tel"
+                                            inputMode="tel"
+                                            maxLength={13}
+                                            disabled={forgotLoading}
+                                            value={forgotPhone}
+                                            onChange={(e) => {
+                                                setForgotPhone(e.target.value);
+                                                if (forgotError) setForgotError("");
+                                            }}
+                                            placeholder="e.g. 09171234567"
+                                            className="tcc-login-input w-full rounded-xl border border-[#70091f]/60 bg-[#160307] py-2.5 pl-10 pr-3.5 text-sm font-semibold text-white placeholder:text-[#dfcfc7]/75 focus:border-[#d4a017] focus:outline-none focus:ring-1 focus:ring-[#d4a017] disabled:bg-stone-900"
+                                        />
+                                    </div>
+                                </div>
+
                                 <div className="rounded-lg bg-[#70091f]/20 p-3 text-xs leading-relaxed text-white/70">
-                                    The OTP code will be sent to your inbox and remains valid for 15 minutes.
+                                    The 6-digit OTP code will be sent to your email (and SMS if a cellphone number is provided) and remains valid for 15 minutes.
                                 </div>
 
                                 <div className="flex items-center justify-end gap-2.5 pt-2">
@@ -694,6 +736,7 @@ export default function Login(): React.JSX.Element {
                                         Code sent to:{" "}
                                         <strong className="font-semibold text-white">
                                             {forgotEmail}
+                                            {forgotPhone.trim() ? ` • ${forgotPhone.trim()}` : ""}
                                         </strong>
                                     </span>
                                     <button

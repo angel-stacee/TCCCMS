@@ -1686,15 +1686,6 @@ function ClinicVisits() {
                                 <QrCode size={16} />
                                 <span>Scan Patient QR</span>
                             </button>
-
-                            <button
-                                type="button"
-                                onClick={openAddForm}
-                                className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#70091f] px-4 py-2.5 sm:px-5 sm:py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#8b1505] active:scale-[0.99] cursor-pointer"
-                            >
-                                <Plus size={17} />
-                                <span>Add Clinic Visit</span>
-                            </button>
                         </div>
                     </div>
                 </div>

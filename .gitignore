@@ -30,6 +30,7 @@ dist-ssr
 # Android
 android/
 ios/
+dist/
 android/.gradle
 android/build
 android/app/build

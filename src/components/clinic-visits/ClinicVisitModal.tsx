@@ -944,7 +944,7 @@ export function ClinicVisitModal({
                         {/* Department (Right) */}
                         <div className="flex flex-col gap-1">
                             <label className="text-sm font-bold text-stone-900 dark:text-stone-100">
-                                Department
+                                Department (Patient)
                             </label>
 
                             <input

@@ -28,6 +28,8 @@ dist-ssr
 *.sw?
 
 # Android
+android/
+ios/
 android/.gradle
 android/build
 android/app/build

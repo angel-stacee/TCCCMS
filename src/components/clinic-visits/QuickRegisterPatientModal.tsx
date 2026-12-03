@@ -38,6 +38,7 @@ export function QuickRegisterPatientModal({
 
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
+    const [idError, setIdError] = useState("");
 
     useEffect(() => {
         if (open) {
@@ -46,8 +47,49 @@ export function QuickRegisterPatientModal({
                 student_id: initialId || prev.student_id,
             }));
             setError("");
+            setIdError("");
         }
     }, [open, initialId]);
+
+    useEffect(() => {
+        if (!open) return;
+        const cleanId = formData.student_id.trim();
+        if (!cleanId || !/^\d+$/.test(cleanId)) {
+            setIdError("");
+            return;
+        }
+        if (patientType === "student" && (cleanId.length < 4 || !cleanId.startsWith("20"))) {
+            setIdError(cleanId.length >= 2 && !cleanId.startsWith("20")
+                ? "Student ID must start with 20 (e.g. 20241041)."
+                : "");
+            return;
+        }
+
+        let cancelled = false;
+        const timer = window.setTimeout(async () => {
+            try {
+                const res = await api.get("/patients/check-id", {
+                    params: { id: cleanId, category: patientType },
+                });
+                if (cancelled) return;
+                if (res.data && res.data.available === false) {
+                    const msg = res.data.message || `ID "${cleanId}" is already registered. Please enter a different ID.`;
+                    setIdError(msg);
+                    setError(msg);
+                } else {
+                    setIdError("");
+                    setError((prev) => (prev && (prev.includes("already") || prev.includes("registered")) ? "" : prev));
+                }
+            } catch {
+                // Ignore transient network errors during live typing
+            }
+        }, 250);
+
+        return () => {
+            cancelled = true;
+            window.clearTimeout(timer);
+        };
+    }, [open, formData.student_id, patientType]);
 
     if (!open) return null;
 
@@ -250,13 +292,22 @@ export function QuickRegisterPatientModal({
                                 onChange={handleChange}
                                 required
                                 placeholder={patientType === "student" ? "e.g. 20241041" : "e.g. EMP-2024"}
-                                className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-mono font-semibold text-stone-900 outline-none transition focus:border-[#70091f] focus:ring-2 focus:ring-[#70091f]/10 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                                className={`w-full rounded-xl border bg-white px-3.5 py-2 text-xs font-mono font-semibold text-stone-900 outline-none transition dark:bg-stone-800 dark:text-white ${
+                                    idError
+                                        ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 dark:border-red-500"
+                                        : "border-stone-300 focus:border-[#70091f] focus:ring-2 focus:ring-[#70091f]/10 dark:border-stone-700"
+                                }`}
                             />
-                            {patientType === "student" && (
+                            {idError ? (
+                                <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-red-600 dark:text-red-400">
+                                    <AlertCircle size={12} className="shrink-0" />
+                                    <span>{idError}</span>
+                                </p>
+                            ) : patientType === "student" ? (
                                 <p className="mt-1 text-[11px] text-stone-500">
                                     Must start with 20 and be up to 8 digits. Unique per student profile.
                                 </p>
-                            )}
+                            ) : null}
                         </div>
 
                         {/* First Name */}

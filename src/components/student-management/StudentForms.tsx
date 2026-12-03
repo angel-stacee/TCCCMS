@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, type Dispatch, type FormEventHandler, type SetStateAction } from "react";
+import { useState, useEffect, useCallback, useRef, type Dispatch, type FormEventHandler, type SetStateAction } from "react";
 import { GraduationCap, BookOpen, Briefcase } from "lucide-react";
 import { Modal, InputField, SelectField, DateOfBirthField, AddressAutocompleteField } from "./FieldsAndModals";
 import api from "../../services/api";
@@ -425,6 +425,7 @@ export function StudentForms({
     const [idError, setIdError] = useState("");
     const [phoneError, setPhoneError] = useState("");
     const [, setValidatingId] = useState(false);
+    const idCheckSeqRef = useRef(0);
 
     useEffect(() => {
         setLocalError("");
@@ -443,21 +444,78 @@ export function StudentForms({
         if (!cleanId || !/^\d+$/.test(cleanId)) {
             return;
         }
+        const seq = ++idCheckSeqRef.current;
         setValidatingId(true);
         try {
             const check = await verifyPatientIdUnique(cleanId, category, excludeId, students, staff, faculties);
+            if (seq !== idCheckSeqRef.current) {
+                return;
+            }
             if (!check.available) {
                 const msg = check.message || `ID "${cleanId}" is already in use by another patient. Please enter a different ID.`;
                 setIdError(msg);
                 setLocalError(msg);
             } else {
                 setIdError("");
-                setLocalError((prev) => (prev && prev.includes("already in use") ? "" : prev));
+                setLocalError((prev) => (prev && (prev.includes("already in use") || prev.includes("already registered")) ? "" : prev));
             }
         } finally {
-            setValidatingId(false);
+            if (seq === idCheckSeqRef.current) {
+                setValidatingId(false);
+            }
         }
     }, [students, staff, faculties]);
+
+    // Real-time duplicate ID notification while typing
+    useEffect(() => {
+        let activeCategory: "student" | "staff" | "faculty" | null = null;
+        let rawId = "";
+        let excludeId: number | null | undefined = null;
+
+        if (showStudentForm) {
+            activeCategory = "student";
+            rawId = studentForm.student_id.trim();
+            excludeId = editingStudentId;
+            if (!rawId || rawId.length < 4 || !rawId.startsWith("20")) {
+                return;
+            }
+        } else if (showStaffForm) {
+            activeCategory = "staff";
+            rawId = staffForm.staff_id.trim();
+            excludeId = editingStaffId;
+            if (!rawId || rawId.length < 2) {
+                return;
+            }
+        } else if (showFacultyForm) {
+            activeCategory = "faculty";
+            rawId = facultyForm.employee_id.trim();
+            excludeId = editingFacultyId;
+            if (!rawId || rawId.length < 2) {
+                return;
+            }
+        } else {
+            return;
+        }
+
+        const timer = window.setTimeout(() => {
+            if (activeCategory) {
+                void checkIdUniqueness(rawId, activeCategory, excludeId);
+            }
+        }, 220);
+
+        return () => window.clearTimeout(timer);
+    }, [
+        showStudentForm,
+        studentForm.student_id,
+        editingStudentId,
+        showStaffForm,
+        staffForm.staff_id,
+        editingStaffId,
+        showFacultyForm,
+        facultyForm.employee_id,
+        editingFacultyId,
+        checkIdUniqueness,
+    ]);
 
     const onStudentSubmit: FormEventHandler<HTMLFormElement> = async (e) => {
         e.preventDefault();

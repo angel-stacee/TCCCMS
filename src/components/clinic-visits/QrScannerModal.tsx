@@ -208,14 +208,18 @@ export default function QrScannerModal({
                         className="space-y-2"
                     >
                         <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
-                            Or enter / scan QR token manually
+                            Or enter Patient ID or QR token manually
                         </label>
                         <div className="flex gap-2">
                             <input
                                 type="text"
+                                autoFocus
                                 value={manualCode}
-                                onChange={(e) => setManualCode(e.target.value)}
-                                placeholder="e.g. TCMS-QR-..."
+                                onChange={(e) => {
+                                    setManualCode(e.target.value);
+                                    if (lookupError) setLookupError("");
+                                }}
+                                placeholder="e.g. 20241407 or TCMS-QR-..."
                                 className="w-full rounded-xl border border-[#e8dfd4] bg-stone-50 px-3 py-2 text-xs dark:border-[#382f25] dark:bg-[#1b1612] dark:text-white"
                             />
                             <button

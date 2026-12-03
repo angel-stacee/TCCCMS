@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
+    base: "/",
     // The hosting control panel publishes the tracked `public/` directory.
     // Source-only files remain in `static/` so a build never consumes itself.
     publicDir: "static",
@@ -11,6 +12,7 @@ export default defineConfig({
         tailwindcss(),
     ],
     preview: {
+        host: "0.0.0.0",
         allowedHosts: true,
     },
     server: {

@@ -915,11 +915,20 @@ export function ClinicVisitModal({
                                 className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm font-semibold text-stone-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-100 disabled:cursor-not-allowed disabled:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
                             >
                                 <option value="">Select Nurse on Duty</option>
-                                {nurses.map((nurse) => (
-                                    <option key={nurse.id} value={nurse.id}>
-                                        {getNurseName(nurse)}
-                                    </option>
-                                ))}
+                                {nurses.map((nurse) => {
+                                    const rawRole = String(nurse?.role || "").trim();
+                                    const formattedRole = rawRole
+                                        ? rawRole
+                                              .replace(/[_-]+/g, " ")
+                                              .replace(/\b\w/g, (c) => c.toUpperCase())
+                                        : "";
+                                    return (
+                                        <option key={nurse.id} value={nurse.id}>
+                                            {getNurseName(nurse)}
+                                            {formattedRole ? ` (${formattedRole})` : ""}
+                                        </option>
+                                    );
+                                })}
                             </select>
                         </div>
 

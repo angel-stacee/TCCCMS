@@ -1,5 +1,5 @@
-import React, { lazy, Suspense, useLayoutEffect } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import React, { lazy, Suspense, useEffect, useLayoutEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import MainLayout from "./components/layout/MainLayout";
 import { PageLoadingScreen } from "./components/layout/PageLoading";
 import ErrorBoundary from "./components/layout/ErrorBoundary";
@@ -53,6 +53,38 @@ const Reports = lazyWithRetry(() => import("./pages/Reports"));
 const Settings = lazyWithRetry(() => import("./pages/Settings"));
 const Organization = lazyWithRetry(() => import("./pages/Organization"));
 
+const APP_TITLE = "TCC Clinic Management System";
+
+const ROUTE_TITLES: Record<string, string> = {
+    "/": APP_TITLE,
+    "/landing": APP_TITLE,
+    "/login": `Login - ${APP_TITLE}`,
+    "/dashboard": `Dashboard - ${APP_TITLE}`,
+    "/students": `Patient Management - ${APP_TITLE}`,
+    "/clinic-visits": `Clinic Visits - ${APP_TITLE}`,
+    "/medicine": `Medicine Inventory - ${APP_TITLE}`,
+    "/medicines": `Medicine Inventory - ${APP_TITLE}`,
+    "/reports": `Reports - ${APP_TITLE}`,
+    "/organization": `Organization - ${APP_TITLE}`,
+    "/staff": `Organization - ${APP_TITLE}`,
+    "/settings": `Settings - ${APP_TITLE}`,
+    "/profile": `Profile - ${APP_TITLE}`,
+    "/prescriptions": `Prescriptions - ${APP_TITLE}`,
+    "/laboratory": `Laboratory - ${APP_TITLE}`,
+    "/medical-records": `Medical Records - ${APP_TITLE}`,
+};
+
+function RouteTitleUpdater(): null {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        const normalized = pathname.replace(/\/+$/, "") || "/";
+        document.title = ROUTE_TITLES[normalized] || APP_TITLE;
+    }, [pathname]);
+
+    return null;
+}
+
 function ProtectedRoute({ children }: { children: React.ReactNode }): React.JSX.Element {
     const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
     if (!token) {
@@ -79,6 +111,7 @@ function App(): React.JSX.Element {
     return (
         <ErrorBoundary>
             <BrowserRouter>
+                <RouteTitleUpdater />
                 <Suspense fallback={<PageLoadingScreen />}>
                     <Routes>
                         {/* Auth & Entry Routes */}
